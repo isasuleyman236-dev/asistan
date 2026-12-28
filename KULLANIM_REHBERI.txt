@@ -1,0 +1,31 @@
+ASTRA SCIENTIFIC AI — TELEFONDAN KULLANIM REHBERİ
+Sürüm 0.2 — PWA prototipi
+
+BU DOSYA NE?
+- index.html: Uygulamanın ekranları ve prototip işlevleri
+- manifest.json + icon.svg: Ana ekrana eklenme bilgileri ve uygulama simgesi
+- sw.js: Desteklenen tarayıcılarda çevrimdışı önbellek
+
+ÖNEMLİ SINIRLAR
+Bu sürüm henüz APK değildir ve gerçek bir çevrimiçi yapay zekâ modeli içermez.
+Sohbet ekranındaki bazı yanıtlar örnek/yerel açıklamalardır. Bilimsel araştırma
+bölümündeki düğmeler dış kaynaklara götürür; otomatik makale taraması yapmaz.
+Sesli giriş ve sesli okuma, tarayıcı ve mikrofon izinlerine bağlıdır.
+
+ANDROID TELEFONDA DENE
+1. ZIP dosyasını indir.
+2. Dosyalar uygulamasında ZIP'e dokunup çıkart.
+3. Çıkan klasörde index.html dosyasını açmayı dene.
+   Not: Yerel dosyadan açıldığında bazı PWA/çevrimdışı özellikler çalışmayabilir.
+4. Ana ekrana kurulabilir uygulama görünümü için dosyaların HTTPS üzerinden
+   yayınlanması gerekir. Ücretsiz statik barındırma kullanılabilir.
+
+SONRAKİ GERÇEK GELİŞTİRME ADIMLARI
+1. Ücretsiz statik barındırmaya yayınlama.
+2. Güvenli sunucu üzerinden yapay zekâ API bağlantısı.
+3. Kaynaklı akademik arama ve alıntı biçimi.
+4. Daha fazla matematik/ fizik araçları ve etkileşimli çizimler.
+5. Android APK/AAB paketleme ve cihaz testi.
+
+GÜVENLİK
+API anahtarını asla index.html içine yazma. Anahtar, sunucu tarafında saklanmalı.

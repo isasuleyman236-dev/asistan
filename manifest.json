@@ -1,0 +1,10 @@
+{
+  "name": "Astra Scientific AI",
+  "short_name": "Astra AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "description": "Kişisel bilim, matematik ve mühendislik asistanı",
+  "icons": []
+}

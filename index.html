@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<title>Astra Scientific AI</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#071426;--panel:#0d2038;--panel2:#102944;--line:#1e3b5b;--blue:#55a8ff;--cyan:#65e0e5;--text:#eef6ff;--muted:#9bb2ca;--gold:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#173c66 0,transparent 42%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:20px 18px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#071426eF;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid #18314c}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#61c9ff,#4565ff);display:grid;place-items:center;color:#06152a;font-size:22px;font-weight:900;box-shadow:0 5px 25px #3988ee55}
+.brand b{letter-spacing:1.4px;font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:2px}
+.status{font-size:11px;color:#8fe5ce;border:1px solid #286a61;border-radius:20px;padding:6px 9px}
+main{max-width:760px;margin:auto;padding:18px 16px 100px}.hero{padding:20px;border:1px solid #285078;border-radius:22px;background:linear-gradient(130deg,#12365b,#0b1c32 70%);position:relative;overflow:hidden}
+.hero:after{content:"∑ ∫ π";position:absolute;right:12px;top:15px;font-size:38px;color:#7bc6ff22;font-weight:700}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:700}.hero h1{font-size:25px;line-height:1.2;margin:10px 0}.hero p{color:#bdd0e3;max-width:470px;line-height:1.55;margin:0 0 15px}.level{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid #345879;border-radius:20px;padding:7px 11px;color:#c8dcf0;font-size:12px;background:#0a1b30}.chip.active{background:#1c4d7b;color:white;border-color:#62baff}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 12px}.section-title h2{font-size:16px;margin:0}.section-title span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{background:linear-gradient(145deg,#102944,#0b1d32);border:1px solid var(--line);border-radius:17px;padding:15px;text-align:left;color:var(--text);min-height:105px;cursor:pointer}.tile:active,.btn:active{transform:scale(.98)}.tile .ico{font-size:23px}.tile b{display:block;margin:7px 0 3px}.tile small{color:var(--muted);font-size:11px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}.formula{font-family:Georgia,serif;text-align:center;font-size:25px;color:#a9dcff;padding:16px 5px}.muted{color:var(--muted);line-height:1.55}.btn{border:0;border-radius:13px;background:linear-gradient(100deg,#277fd2,#4565ef);color:white;padding:12px 15px;font-weight:700;cursor:pointer}.btn.secondary{background:#173652;border:1px solid #315675}.btn.full{width:100%}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#08182bed;border-top:1px solid #1c3854;backdrop-filter:blur(14px)}
+nav button{background:none;border:0;color:#8da9c4;font-size:10px;display:grid;gap:4px;justify-items:center;min-width:58px}nav button strong{font-size:19px;font-weight:500}nav button.active{color:#75c4ff}
+.page{display:none}.page.active{display:block}.inputrow{display:flex;gap:8px;margin-top:12px}.inputrow input,.field{min-width:0;flex:1;background:#08182a;border:1px solid #31506e;border-radius:12px;padding:12px;color:white;font:inherit}
+.message{padding:12px 14px;border-radius:14px;margin:10px 0;line-height:1.55;white-space:pre-wrap}.user{background:#173e65;margin-left:35px}.bot{background:#102944;border:1px solid #254764;margin-right:15px}.tag{font-size:10px;color:var(--cyan);letter-spacing:1px}
+label{display:block;color:#b9cce0;font-size:12px;margin:12px 0 6px}canvas{width:100%;height:220px;background:#08182a;border:1px solid #284663;border-radius:14px}
+.smallnote{font-size:11px;color:#8ea8c2;line-height:1.5}.hide{display:none!important}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}main{padding-top:26px}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">∑</div><div><b>ASTRA SCIENTIFIC AI</b><small>SCIENCE • MATHEMATICS • ENGINEERING</small></div></div><div class="status">● ÇALIŞMA MODU</div></header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div class="eyebrow">MERAK ET · ANLA · KEŞFET</div><h1>Bilimsel düşüncenin<br>kişisel asistanı.</h1><p>Temel kavramlardan ileri akademik konulara kadar adım adım öğren. Formüllerin yalnızca sonucunu değil, nedenini de keşfet.</p><div class="level"><button class="chip active" data-level="Başlangıç">Başlangıç</button><button class="chip" data-level="Üniversite">Üniversite</button><button class="chip" data-level="Lisansüstü">Lisansüstü</button></div></div>
+ <div class="section-title"><h2>Bilim alanları</h2><span>Bir alan seç</span></div>
+ <div class="grid">
+  <button class="tile" data-topic="Matematik"><div class="ico">∑</div><b>Matematik</b><small>Cebir, analiz, geometri</small></button>
+  <button class="tile" data-topic="Fizik"><div class="ico">⚛</div><b>Fizik</b><small>Mekanik, elektrik, kuantum</small></button>
+  <button class="tile" data-topic="Kimya"><div class="ico">⚗</div><b>Kimya</b><small>Atomlar, tepkimeler, bağlar</small></button>
+  <button class="tile" data-topic="Mühendislik"><div class="ico">⚙</div><b>Mühendislik</b><small>Robotik, devreler, tasarım</small></button>
+ </div>
+ <div class="section-title"><h2>Hızlı başlangıç</h2><span>Örnek konu</span></div>
+ <div class="card"><div class="tag">MATEMATİKSEL TEMEL</div><div class="formula">A = πr²</div><p class="muted">Dairenin alanı. Sembollerin ne anlama geldiğini ve formülün nereden geldiğini öğren.</p><button class="btn full" onclick="explainCircle()">Formülü adım adım açıkla</button></div>
+</section>
+<section id="chat" class="page">
+ <div class="section-title"><h2>Bilim asistanı</h2><span id="levelLabel">Seviye: Başlangıç</span></div>
+ <div class="card"><div class="tag">ASTRA · ÖĞRETİM MODU</div><p class="muted">Bir soru yaz. Mümkün olduğunda kavramları, sembolleri, işlemleri ve örnekleri ayrı ayrı açıklayacağım.</p><div id="messages"><div class="message bot">Merhaba! Ben Astra'nın ilk sürümüyüm. Bana matematik, fizik, kimya veya mühendislik hakkında soru sorabilirsin.\n\nNot: Bu prototipte yanıtlar örnek bilgi tabanından gelir; henüz çevrimiçi bir büyük dil modeli bağlı değil.</div></div>
+ <div class="inputrow"><input id="question" placeholder="Örn. Türev ne anlama gelir?"><button class="btn" onclick="ask()">Sor</button></div><div class="inputrow"><button class="btn secondary" style="flex:1" onclick="voice()">🎙 Sesle sor</button><button class="btn secondary" style="flex:1" onclick="speakLast()">🔊 Son yanıtı dinle</button></div><p id="voiceStatus" class="smallnote"></p></div>
+</section>
+<section id="geometry" class="page">
+ <div class="section-title"><h2>Geometri laboratuvarı</h2><span>Hesaplama aracı</span></div>
+ <div class="card"><div class="tag">DAİRE · ALAN VE ÇEVRE</div><label>Yarıçap (r)</label><input class="field" id="radius" type="number" min="0" step="any" value="5" oninput="drawCircle()"><div class="formula">A = πr²　　Ç = 2πr</div><canvas id="circleCanvas" width="650" height="300"></canvas><div id="circleResult" class="muted"></div></div>
+ <div class="card"><div class="tag">SEMBOLLERİ TANI</div><p><b>π (pi):</b> Dairenin çevresinin çapına oranı; yaklaşık 3,14159.</p><p><b>r:</b> Merkezden çember üzerindeki bir noktaya uzaklık, yani yarıçap.</p><p><b>r²:</b> r × r anlamına gelir; uzunluğun karesi olduğu için alan birimi kare birimdir.</p></div>
+</section>
+<section id="research" class="page">
+ <div class="section-title"><h2>Bilimsel araştırma</h2><span>Kaynak rehberi</span></div>
+ <div class="card"><div class="tag">AKADEMİK KAYNAK BUL</div><p class="muted">Bu sürümde araştırma bağlantıları hazırdır. Bir sonraki geliştirme aşamasında makale arama ve kaynak özetleme özelliği eklenecek.</p>
+ <a class="btn full" style="display:block;text-align:center;text-decoration:none;margin:8px 0" href="https://scholar.google.com/" target="_blank">Google Scholar'ı aç ↗</a>
+ <a class="btn secondary full" style="display:block;text-align:center;text-decoration:none;margin:8px 0" href="https://arxiv.org/" target="_blank">arXiv makalelerini incele ↗</a>
+ <a class="btn secondary full" style="display:block;text-align:center;text-decoration:none;margin:8px 0" href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank">PubMed'i aç ↗</a></div>
+ <div class="card"><b>Kaynakları değerlendirirken</b><p class="muted">Yazarları, yayın tarihini, dergiyi, yöntem bölümünü ve çalışmanın sınırlılıklarını kontrol et. Tek bir makaleyi bilimsel uzlaşı olarak kabul etme.</p></div>
+</section>
+<section id="settings" class="page">
+ <div class="section-title"><h2>Ayarlar</h2><span>Prototip bilgisi</span></div>
+ <div class="card"><div class="tag">ASTRA SCIENTIFIC AI · 0.1</div><h3>İlk prototip</h3><p class="muted">Bu sürüm arayüz, temel matematik açıklaması, daire hesaplayıcısı ve tarayıcı destekliyorsa sesli giriş özelliklerini içerir.</p><p class="smallnote">Henüz gerçek AI API bağlantısı, bulut tabanlı hafıza, kapsamlı bilimsel arama veya APK paketi içermez. Bu özellikler güvenli sunucu bağlantısı ve ek geliştirme gerektirir.</p></div>
+</section>
+</main>
+<nav>
+<button class="active" data-page="home"><strong>⌂</strong>Ana sayfa</button>
+<button data-page="chat"><strong>✧</strong>Asistan</button>
+<button data-page="geometry"><strong>◉</strong>Geometri</button>
+<button data-page="research"><strong>⌕</strong>Araştırma</button>
+<button data-page="settings"><strong>⚙</strong>Ayarlar</button>
+</nav>
+<script>
+let currentLevel='Başlangıç', lastAnswer='';
+const $=id=>document.getElementById(id);
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='geometry')drawCircle()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{go('chat');$('question').value=b.dataset.topic+' hakkında temel kavramları açıkla.'});
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{currentLevel=b.dataset.level;document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('active',x===b));$('levelLabel').textContent='Seviye: '+currentLevel});
+function explainCircle(){go('chat');$('question').value='A = πr² daire alanı formülünü sembolleriyle ve adım adım açıkla.';ask()}
+function answerFor(q){
+ let s=q.toLocaleLowerCase('tr');
+ if(s.includes('πr')||s.includes('daire')||s.includes('çember')||s.includes('pi')){
+ return 'DAİRENİN ALANI: A = πr²\\n\\n1) A, alanı gösterir. Alan, düzlemsel bir şeklin kapladığı yüzey miktarıdır.\\n2) π (pi), çemberin çevresinin çapına oranıdır ve yaklaşık 3,14159 değerindedir.\\n3) r, yarıçaptır: dairenin merkezinden çemberine olan uzaklık.\\n4) r², r × r demektir. Örneğin r = 3 cm ise r² = 9 cm².\\n5) A = π × 9 ≈ 28,27 cm².\\n\\nNeden bu formül? Daireyi çok sayıda ince dilime ayırıp sırayla dizdiğimizde yaklaşık bir dikdörtgen oluşur. Bu dikdörtgenin tabanı πr, yüksekliği r olur. Alan = taban × yükseklik = πr × r = πr². Dilimler sonsuz inceliğe giderken bu sonuç tamlaşır.\\n\\nSeviye: '+currentLevel+'. Bu açıklama öğretici bir özet; ileri düzey ispat için integral hesabı kullanılabilir.';
+ }
+ if(s.includes('türev')){
+ return 'TÜREVİN ANLAMI\\n\\nTürev, bir fonksiyonun değişim hızını ve grafiğinin belirli bir noktadaki teğet eğimini ifade eder.\\n\\nf′(x) = lim(h→0) [f(x+h) − f(x)] / h\\n\\n• f(x): başlangıç fonksiyonu.\\n• h: x değişkenindeki küçük artış.\\n• Δf: fonksiyon değerindeki değişim.\\n• lim(h→0): h sıfıra yaklaşırken oranın ulaştığı değer.\\n\\nÖrnek: f(x)=x² ise f′(x)=2x. x=3 noktasında anlık değişim hızı 6 olur. Bu sonuç, fark oranının limitinden elde edilir.';
+ }
+ if(s.includes('integral')) return 'İNTEGRAL\\n\\nBelirli integral, işaretli alanı ve birikimi hesaplamaya yarar: ∫ₐᵇ f(x) dx.\\n\\n• ∫: integral işlemi.\\n• a ve b: alt ve üst sınırlar.\\n• f(x): integrali alınan fonksiyon.\\n• dx: x değişkenine göre toplama yapıldığını belirtir.\\n\\nİntegral, çok ince dikdörtgenlerin alanlarını toplayıp genişliklerini sıfıra yaklaştırma fikrine dayanır. Örneğin ∫₀² x dx = [x²/2]₀² = 2.';
+ if(s.includes('kuvvet')||s.includes('newton')) return 'NEWTON’UN İKİNCİ HAREKET YASASI\\n\\nΣF = ma\\n\\n• ΣF: cisme etki eden net kuvvet (newton, N).\\n• m: kütle (kilogram, kg).\\n• a: ivme (m/s²).\\n\\nNet kuvvet, kütle ile ivmenin çarpımına eşittir. Örneğin 2 kg kütleye 3 m/s² ivme kazandırmak için net kuvvet 6 N olmalıdır. Bu, klasik mekaniğin temel bağıntılarındandır.';
+ return 'Sorunu aldım: “'+q+'”\\n\\nBu prototipte henüz çevrimiçi yapay zekâ modeli bağlı değil; bu nedenle her bilimsel soruya güvenilir ve kapsamlı yanıt veremiyorum. Şimdilik daire alanı, türev ve integral gibi örnek konularda açıklama yapabiliyorum.\\n\\nGeliştirme aşamasında güvenli bir AI servis bağlantısı ekleyerek sorularına başlangıç, üniversite ve lisansüstü düzeylerde yanıt vereceğiz. Yanıtların kaynaklarını da gösterecek şekilde tasarlayacağız.';
+}
+function ask(){let q=$('question').value.trim();if(!q)return;let box=$('messages');box.innerHTML+='<div class="message user"></div>';box.lastChild.textContent=q;$('question').value='';let a=answerFor(q);lastAnswer=a;box.innerHTML+='<div class="message bot"></div>';box.lastChild.textContent=a;box.scrollTop=box.scrollHeight}
+$('question').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+function speakLast(){if(!lastAnswer){$('voiceStatus').textContent='Önce bir soru sor.';return}if(!('speechSynthesis'in window)){ $('voiceStatus').textContent='Bu tarayıcı sesli okumayı desteklemiyor.';return}let u=new SpeechSynthesisUtterance(lastAnswer);u.lang='tr-TR';speechSynthesis.speak(u)}
+function voice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('voiceStatus').textContent='Sesli giriş bu tarayıcıda desteklenmiyor. Chrome ile tekrar dene.';return}let r=new SR();r.lang='tr-TR';r.onstart=()=>$('voiceStatus').textContent='Dinliyorum…';r.onresult=e=>{$('question').value=e.results[0][0].transcript;$('voiceStatus').textContent='Sesin metne dönüştürüldü. Gönderebilirsin.'};r.onerror=()=>$('voiceStatus').textContent='Mikrofon izni veya bağlantı sorunu olabilir.';r.start()}
+function drawCircle(){let c=$('circleCanvas'),ctx=c.getContext('2d'),r=Math.max(0,Number($('radius').value)||0);ctx.clearRect(0,0,c.width,c.height);ctx.strokeStyle='#234765';ctx.lineWidth=1;for(let x=0;x<c.width;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,c.height);ctx.stroke()}for(let y=0;y<c.height;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(c.width,y);ctx.stroke()}let R=Math.min(105,Math.max(5,r*18)),cx=325,cy=145;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle='#55a8ff22';ctx.fill();ctx.strokeStyle='#69bdff';ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+R,cy);ctx.strokeStyle='#ffd27a';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#fff';ctx.font='18px system-ui';ctx.fillText('r = '+r,cx+R/2,cy-10);ctx.fillText('Merkez',cx-30,cy+R+25);$('circleResult').innerHTML='Alan: <b>'+ (Math.PI*r*r).toFixed(3) +' birim²</b><br>Çevre: <b>'+(2*Math.PI*r).toFixed(3)+' birim</b>'}
+drawCircle();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>
